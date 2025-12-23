@@ -1,0 +1,90 @@
+name: supabase_chat
+repository: https://github.com/yunusemrealpak/supabase_chat
+
+packages:
+  - packages/*
+  - packages/*/example
+  - example
+
+command:
+  version:
+    # Generate commit links in package changelogs.
+    linkToCommits: true
+    # Only allow versioning to happen on main branch.
+    branch: main
+    # Additionally build a changelog at the root of the workspace.
+    workspaceChangelog: true
+
+  bootstrap:
+    # It seems so that running "weights" is not needed, so we can use `runPubGetInParallel`
+    # which will run `flutter pub get` in all packages at the same time.
+    runPubGetInParallel: true
+
+scripts:
+  # Run `flutter analyze` in all packages.
+  analyze:
+    run: melos exec -- "flutter analyze --no-fatal-infos"
+    description: Run `flutter analyze` in all packages.
+
+  # Run `flutter test` in all packages.
+  test:
+    run: melos exec -- "flutter test"
+    description: Run `flutter test` in all packages.
+    packageFilters:
+      dirExists: test
+
+  # Run `flutter format` in all packages.
+  format:
+    run: melos exec -- "dart format --set-exit-if-changed ."
+    description: Run `dart format` in all packages.
+
+  # Check formatting without changing files.
+  format:check:
+    run: melos exec -- "dart format --output=none --set-exit-if-changed ."
+    description: Check formatting in all packages.
+
+  # Run `flutter pub get` in all packages.
+  get:
+    run: melos exec -- "flutter pub get"
+    description: Run `flutter pub get` in all packages.
+
+  # Clean all packages.
+  clean:
+    run: melos exec -- "flutter clean"
+    description: Clean all packages.
+
+  # Build example app for Android.
+  build:android:
+    run: cd example && flutter build apk
+    description: Build example app for Android.
+
+  # Build example app for iOS.
+  build:ios:
+    run: cd example && flutter build ios --no-codesign
+    description: Build example app for iOS.
+
+  # Run the example app.
+  run:example:
+    run: cd example && flutter run
+    description: Run the example app.
+
+  # Generate code coverage.
+  coverage:
+    run: |
+      melos exec -- "flutter test --coverage"
+      melos exec -- "genhtml coverage/lcov.info -o coverage/html"
+    description: Generate code coverage.
+    packageFilters:
+      dirExists: test
+
+  # Publish packages (dry run).
+  publish:check:
+    run: melos exec -- "flutter pub publish --dry-run"
+    description: Check packages for publishing.
+    packageFilters:
+      noPrivate: true
+
+  # Generate documentation.
+  doc:
+    run: melos exec -- "dart doc ."
+    description: Generate documentation for all packages.
