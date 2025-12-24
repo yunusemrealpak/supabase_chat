@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_chat_sdk/supabase_chat_sdk.dart';
 import 'package:supabase_chat_ui/supabase_chat_ui.dart';
@@ -94,9 +95,8 @@ class _LazyChatScreenState extends State<LazyChatScreen> {
   void _subscribeToMessages() {
     if (_channel == null) return;
 
-    _messageSubscription = _client.messages
-        .watchMessages(_channel!.id)
-        .listen((messages) {
+    _messageSubscription =
+        _client.messages.watchMessages(_channel!.id).listen((messages) {
       if (mounted) {
         setState(() => _messages = messages);
       }
@@ -111,11 +111,12 @@ class _LazyChatScreenState extends State<LazyChatScreen> {
 
     try {
       // Use SDK's getOrCreateDirectChannel method
-      final channelResult = await _client.channels
-          .getOrCreateDirectChannel(widget.otherUser.id);
+      final channelResult =
+          await _client.channels.getOrCreateDirectChannel(widget.otherUser.id);
 
       if (channelResult.isFailure) {
-        throw Exception(channelResult.exceptionOrNull?.toString() ?? 'Failed to create channel');
+        throw Exception(channelResult.exceptionOrNull?.toString() ??
+            'Failed to create channel');
       }
 
       final newChannel = channelResult.valueOrNull!;
@@ -128,7 +129,8 @@ class _LazyChatScreenState extends State<LazyChatScreen> {
       );
 
       if (sendResult.isFailure) {
-        throw Exception(sendResult.exceptionOrNull?.toString() ?? 'Failed to send message');
+        throw Exception(
+            sendResult.exceptionOrNull?.toString() ?? 'Failed to send message');
       }
 
       // Update state
@@ -261,7 +263,8 @@ class _LazyChatScreenState extends State<LazyChatScreen> {
               color: theme.colors.warning.withValues(alpha: 0.1),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline, size: 20, color: theme.colors.warning),
+                  Icon(Icons.info_outline,
+                      size: 20, color: theme.colors.warning),
                   const SizedBox(width: 12),
                   const Expanded(
                     child: Text(

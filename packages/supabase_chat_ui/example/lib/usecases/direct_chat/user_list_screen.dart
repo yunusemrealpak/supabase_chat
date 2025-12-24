@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_chat_sdk/supabase_chat_sdk.dart';
 import 'package:supabase_chat_ui/supabase_chat_ui.dart';
@@ -24,35 +25,56 @@ class _UserListScreenState extends State<UserListScreen> {
   List<Profile> _users = [];
   bool _isLoading = true;
   String? _error;
+  StreamSubscription? _subscription;
 
   @override
   void initState() {
     super.initState();
-    _loadUsers();
+    _watchUsers();
   }
 
-  Future<void> _loadUsers() async {
-    setState(() {
-      _isLoading = true;
-      _error = null;
-    });
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
+  void _watchUsers() {
+    setState(() => _isLoading = true);
 
     try {
-      // Fetch all profiles from Supabase (excluding current user)
-      final response = await _client.supabase
-          .from('profiles')
-          .select()
-          .neq('id', widget.currentUserId)
-          .order('username');
+      // Watch PowerSync local database for real-time updates
+      // This automatically updates when profiles are synced
+      _subscription = _client.db
+          .watch(
+            '''
+            SELECT * FROM profiles
+            WHERE id != ?
+            ORDER BY username
+            ''',
+            parameters: [widget.currentUserId],
+          )
+          .listen(
+            (rows) {
+              if (!mounted) return;
 
-      final users = (response as List)
-          .map((row) => Profile.fromRow(row as Map<String, dynamic>))
-          .toList();
+              final users = rows.map((row) => Profile.fromRow(row)).toList();
 
-      setState(() {
-        _users = users;
-        _isLoading = false;
-      });
+              setState(() {
+                _users = users;
+                _isLoading = false;
+                _error = null;
+              });
+            },
+            onError: (e) {
+              if (!mounted) return;
+
+              setState(() {
+                _error = e.toString();
+                _isLoading = false;
+              });
+            },
+          );
     } catch (e) {
       setState(() {
         _error = e.toString();
@@ -116,13 +138,26 @@ class _UserListScreenState extends State<UserListScreen> {
     }
 
     if (_users.isEmpty) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.people_outline, size: 64, color: Colors.grey),
-            SizedBox(height: 16),
-            Text('No users found'),
+            if (_isLoading)
+              const CircularProgressIndicator()
+            else
+              const Icon(Icons.people_outline, size: 64, color: Colors.grey),
+            const SizedBox(height: 16),
+            Text(
+              _isLoading ? 'Syncing profiles...' : 'No users found',
+              style: const TextStyle(fontSize: 16),
+            ),
+            if (!_isLoading && _users.isEmpty) ...[
+              const SizedBox(height: 8),
+              const Text(
+                'Waiting for profiles to sync from server',
+                style: TextStyle(fontSize: 14, color: Colors.grey),
+              ),
+            ],
           ],
         ),
       );

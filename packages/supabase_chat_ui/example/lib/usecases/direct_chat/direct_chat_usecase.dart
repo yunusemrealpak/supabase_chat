@@ -68,7 +68,14 @@ class _DirectChatUseCaseState extends State<DirectChatUseCase> {
         email: 'byusneus@gmail.com',
         password: '12345678Ye*',
       );
+
+      // Connect user and start PowerSync
       await _client.connectUser();
+
+      // Give PowerSync a moment to start syncing
+      // This ensures profiles are available when UserListScreen loads
+      await Future.delayed(const Duration(milliseconds: 500));
+
       setState(() {
         _isConnected = true;
         _isLoading = false;
