@@ -1,0 +1,6 @@
+# melos_managed_dependency_overrides: supabase_chat_sdk,supabase_chat_ui
+dependency_overrides:
+  supabase_chat_sdk:
+    path: ..\\..\\supabase_chat_sdk
+  supabase_chat_ui:
+    path: ..

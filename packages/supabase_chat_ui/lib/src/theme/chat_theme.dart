@@ -1,75 +1,91 @@
 import 'package:flutter/material.dart';
+import 'chat_avatar_theme.dart';
 import 'chat_colors.dart';
+import 'chat_message_theme.dart';
+import 'chat_text_styles.dart';
 
-/// Theme data for chat UI components.
+/// Comprehensive theme data for all chat UI components.
 ///
 /// Use [ChatTheme.of] to access the current theme in widgets.
 /// Wrap your app or chat section with [ChatThemeProvider] to customize.
+///
+/// Example:
+/// ```dart
+/// ChatThemeProvider(
+///   theme: ChatTheme.light(),
+///   child: ChatScreen(...),
+/// )
+/// ```
 class ChatTheme {
+  /// Color palette for the theme.
   final ChatColors colors;
-  final TextStyle? channelTitleStyle;
-  final TextStyle? channelSubtitleStyle;
-  final TextStyle? messageTextStyle;
-  final TextStyle? timestampStyle;
-  final TextStyle? senderNameStyle;
-  final BorderRadius messageBubbleRadius;
-  final EdgeInsets messagePadding;
-  final double avatarSize;
-  final double avatarRadius;
+
+  /// Text styles for all components.
+  final ChatTextStyles textStyles;
+
+  /// Message-specific theming.
+  final ChatMessageTheme messageTheme;
+
+  /// Avatar-specific theming.
+  final ChatAvatarTheme avatarTheme;
+
+  // Additional UI properties
+  final double screenPadding;
+  final Duration animationDuration;
+  final Curve animationCurve;
 
   const ChatTheme({
-    this.colors = const ChatColors(),
-    this.channelTitleStyle,
-    this.channelSubtitleStyle,
-    this.messageTextStyle,
-    this.timestampStyle,
-    this.senderNameStyle,
-    this.messageBubbleRadius = const BorderRadius.all(Radius.circular(16)),
-    this.messagePadding = const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    this.avatarSize = 40,
-    this.avatarRadius = 20,
+    required this.colors,
+    required this.textStyles,
+    required this.messageTheme,
+    required this.avatarTheme,
+    this.screenPadding = 16.0,
+    this.animationDuration = const Duration(milliseconds: 200),
+    this.animationCurve = Curves.easeInOut,
   });
 
-  /// Light theme preset.
-  factory ChatTheme.light() => const ChatTheme(
+  /// Light theme preset with Material Design colors.
+  factory ChatTheme.light() => ChatTheme(
         colors: ChatColors.light(),
+        textStyles: ChatTextStyles.light(),
+        messageTheme: ChatMessageTheme.light(),
+        avatarTheme: ChatAvatarTheme.light(),
       );
 
-  /// Dark theme preset.
-  factory ChatTheme.dark() => const ChatTheme(
+  /// Dark theme preset with Material Design colors.
+  factory ChatTheme.dark() => ChatTheme(
         colors: ChatColors.dark(),
+        textStyles: ChatTextStyles.dark(),
+        messageTheme: ChatMessageTheme.dark(),
+        avatarTheme: ChatAvatarTheme.dark(),
       );
 
   /// Get the current [ChatTheme] from context.
+  ///
+  /// Returns default light theme if no provider is found.
   static ChatTheme of(BuildContext context) {
     final provider = context.dependOnInheritedWidgetOfExactType<ChatThemeProvider>();
-    return provider?.theme ?? const ChatTheme();
+    return provider?.theme ?? ChatTheme.light();
   }
 
   /// Create a copy with modified values.
   ChatTheme copyWith({
     ChatColors? colors,
-    TextStyle? channelTitleStyle,
-    TextStyle? channelSubtitleStyle,
-    TextStyle? messageTextStyle,
-    TextStyle? timestampStyle,
-    TextStyle? senderNameStyle,
-    BorderRadius? messageBubbleRadius,
-    EdgeInsets? messagePadding,
-    double? avatarSize,
-    double? avatarRadius,
+    ChatTextStyles? textStyles,
+    ChatMessageTheme? messageTheme,
+    ChatAvatarTheme? avatarTheme,
+    double? screenPadding,
+    Duration? animationDuration,
+    Curve? animationCurve,
   }) {
     return ChatTheme(
       colors: colors ?? this.colors,
-      channelTitleStyle: channelTitleStyle ?? this.channelTitleStyle,
-      channelSubtitleStyle: channelSubtitleStyle ?? this.channelSubtitleStyle,
-      messageTextStyle: messageTextStyle ?? this.messageTextStyle,
-      timestampStyle: timestampStyle ?? this.timestampStyle,
-      senderNameStyle: senderNameStyle ?? this.senderNameStyle,
-      messageBubbleRadius: messageBubbleRadius ?? this.messageBubbleRadius,
-      messagePadding: messagePadding ?? this.messagePadding,
-      avatarSize: avatarSize ?? this.avatarSize,
-      avatarRadius: avatarRadius ?? this.avatarRadius,
+      textStyles: textStyles ?? this.textStyles,
+      messageTheme: messageTheme ?? this.messageTheme,
+      avatarTheme: avatarTheme ?? this.avatarTheme,
+      screenPadding: screenPadding ?? this.screenPadding,
+      animationDuration: animationDuration ?? this.animationDuration,
+      animationCurve: animationCurve ?? this.animationCurve,
     );
   }
 }

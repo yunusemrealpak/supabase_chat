@@ -12,6 +12,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:supabase_chat_sdk/supabase_chat_sdk.dart';
 import 'package:supabase_chat_ui/supabase_chat_ui.dart';
+import 'component_showcase.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -118,9 +119,29 @@ class _ChatUIExampleState extends State<ChatUIExample> {
     }
 
     // Use pre-built ChatChannelListScreen
-    return ChatChannelListScreen(
-      title: 'Chats',
-      onChannelTap: _openChat,
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Chats'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.widgets),
+            tooltip: 'Component Showcase',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ComponentShowcase()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.brightness_6),
+            onPressed: widget.onToggleTheme,
+          ),
+        ],
+      ),
+      body: ChatChannelListScreen(
+        onChannelTap: _openChat,
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: _createChannel,
         child: const Icon(Icons.add),
