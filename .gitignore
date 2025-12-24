@@ -36,4 +36,5 @@ migrate_working_dir/
 **/.env
 .env
 docs/
-supabase/
+supabase/*
+!supabase/migrations/

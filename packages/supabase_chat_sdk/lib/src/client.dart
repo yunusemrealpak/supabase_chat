@@ -13,6 +13,7 @@ import 'repositories/read_receipt_repository.dart';
 import 'repositories/reaction_repository.dart';
 import 'repositories/user_block_repository.dart';
 import 'schema.dart';
+import 'services/custom_event_service.dart';
 import 'services/file_upload_service.dart';
 import 'services/push_notification_service.dart';
 import 'services/realtime_service.dart';
@@ -43,6 +44,7 @@ class ChatClient {
   RealtimeService? _realtimeService;
   FileUploadService? _fileUploadService;
   PushNotificationService? _pushNotificationService;
+  CustomEventService? _customEventService;
 
   // Current user
   Profile? _currentUser;
@@ -133,6 +135,15 @@ class ChatClient {
     return _pushNotificationService!;
   }
 
+  /// Service for custom application events (friend requests, etc.).
+  ///
+  /// Provides infrastructure for sending and receiving custom events.
+  /// Applications should implement their own event handling logic.
+  CustomEventService get customEvents {
+    _ensureConnected();
+    return _customEventService!;
+  }
+
   /// Initialize the SDK. Must be called before any other operations.
   /// Typically called in main.dart before runApp().
   Future<void> initialize({
@@ -183,6 +194,7 @@ class ChatClient {
     _realtimeService = RealtimeService(_supabase, () => currentUserId);
     _fileUploadService = FileUploadService(_supabase, () => currentUserId);
     _pushNotificationService = PushNotificationService(_db, _supabase, () => currentUserId);
+    _customEventService = CustomEventService(_supabase, () => currentUserId);
 
     // Connect PowerSync for offline-first sync
     final connector = SupabaseChatConnector(_supabase, _powerSyncUrl);
@@ -204,6 +216,7 @@ class ChatClient {
     _realtimeService = null;
     _fileUploadService = null;
     _pushNotificationService = null;
+    _customEventService = null;
 
     // Disconnect PowerSync
     await _db.disconnect();

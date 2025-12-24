@@ -17,6 +17,7 @@ export 'src/core/connection_state.dart';
 // Models
 export 'src/models/channel.dart';
 export 'src/models/channel_member.dart';
+export 'src/models/custom_event.dart';
 export 'src/models/message.dart';
 export 'src/models/message_read.dart';
 export 'src/models/profile.dart';
@@ -32,6 +33,7 @@ export 'src/repositories/reaction_repository.dart';
 export 'src/repositories/user_block_repository.dart';
 
 // Services
+export 'src/services/custom_event_service.dart';
 export 'src/services/file_upload_service.dart';
 export 'src/services/push_notification_service.dart';
 export 'src/services/realtime_service.dart';
