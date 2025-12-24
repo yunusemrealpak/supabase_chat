@@ -6,7 +6,6 @@ import '../attachments/image_viewer.dart';
 import '../attachments/file_attachment.dart';
 import '../attachments/voice_message_player.dart';
 import '../reactions/reactions_list.dart';
-import '../reactions/reaction_picker.dart';
 import '../user_avatar/user_avatar.dart';
 
 /// Enhanced message bubble with reactions, attachments, reply support.
@@ -270,7 +269,7 @@ class ChatMessageBubbleEnhanced extends StatelessWidget {
 
   Widget _buildImageMessage(BuildContext context, ChatTheme theme) {
     final metadata = message.metadata;
-    if (metadata?.fileUrl == null) {
+    if (metadata.fileUrl == null) {
       return _buildTextMessage(theme);
     }
 
@@ -279,7 +278,7 @@ class ChatMessageBubbleEnhanced extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ChatImageAttachment(
-          imageUrl: metadata!.fileUrl!,
+          imageUrl: metadata.fileUrl!,
           onTap: () {
             if (onImageTap != null) {
               onImageTap!(metadata.fileUrl!);
@@ -308,7 +307,7 @@ class ChatMessageBubbleEnhanced extends StatelessWidget {
   Widget _buildVideoMessage(BuildContext context, ChatTheme theme) {
     // Video thumbnail with play icon
     final metadata = message.metadata;
-    if (metadata?.fileUrl == null) {
+    if (metadata.fileUrl == null) {
       return _buildTextMessage(theme);
     }
 
@@ -320,14 +319,14 @@ class ChatMessageBubbleEnhanced extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             ChatImageAttachment(
-              imageUrl: metadata!.fileUrl!, // Thumbnail
+              imageUrl: metadata.fileUrl!, // Thumbnail
               onTap: () => onFileTap?.call(metadata.fileUrl!),
             ),
             Container(
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.6),
+                color: Colors.black.withValues(alpha: 0.6),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -354,7 +353,7 @@ class ChatMessageBubbleEnhanced extends StatelessWidget {
 
   Widget _buildFileMessage(BuildContext context, ChatTheme theme) {
     final metadata = message.metadata;
-    if (metadata?.fileUrl == null) {
+    if (metadata.fileUrl == null) {
       return _buildTextMessage(theme);
     }
 
@@ -438,7 +437,7 @@ class _ReplyPreview extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            message.senderId, // Show sender name
+            message.userId ?? 'Unknown', // Show sender name
             style: theme.textStyles.senderName.copyWith(fontSize: 12),
           ),
           const SizedBox(height: 2),

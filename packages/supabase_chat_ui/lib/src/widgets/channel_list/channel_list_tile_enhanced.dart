@@ -90,7 +90,7 @@ class ChatChannelListTileEnhanced extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            channel.name ?? otherUserProfile?.displayName ?? 'Unknown',
+                            channel.displayName ?? otherUserProfile?.displayName ?? 'Unknown',
                             style: theme.textStyles.channelTitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

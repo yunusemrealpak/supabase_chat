@@ -60,7 +60,7 @@ class ChatDateSeparator extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(
-                color: theme.colors.background.withOpacity(0.9),
+                color: theme.colors.background.withValues(alpha: 0.9),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: theme.colors.border,

@@ -77,19 +77,14 @@ class ChatMessageBubble extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 12, bottom: 4),
                       child: Text(
                         senderProfile!.username ?? 'Unknown',
-                        style: theme.senderNameStyle ??
-                            TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: theme.colors.timestamp,
-                            ),
+                        style: theme.textStyles.senderName,
                       ),
                     ),
                   Container(
                     constraints: BoxConstraints(
                       maxWidth: MediaQuery.of(context).size.width * 0.75,
                     ),
-                    padding: theme.messagePadding,
+                    padding: theme.messageTheme.messagePadding,
                     decoration: BoxDecoration(
                       color: isMe
                           ? theme.colors.sentMessageBackground
@@ -113,7 +108,7 @@ class ChatMessageBubble extends StatelessWidget {
   }
 
   BorderRadius _getBubbleRadius(ChatTheme theme) {
-    final radius = theme.messageBubbleRadius;
+    final radius = theme.messageTheme.messageBubbleRadius;
 
     if (isMe) {
       return BorderRadius.only(
@@ -150,12 +145,9 @@ class ChatMessageBubble extends StatelessWidget {
   Widget _buildTextContent(ChatTheme theme) {
     return Text(
       message.content ?? '',
-      style: theme.messageTextStyle ??
-          TextStyle(
-            color: isMe
-                ? theme.colors.sentMessageText
-                : theme.colors.receivedMessageText,
-          ),
+      style: isMe
+          ? theme.textStyles.messageTextOwn
+          : theme.textStyles.messageText,
     );
   }
 
@@ -267,11 +259,7 @@ class ChatMessageBubble extends StatelessWidget {
       children: [
         Text(
           _formatTime(message.createdAt),
-          style: theme.timestampStyle ??
-              TextStyle(
-                fontSize: 11,
-                color: theme.colors.timestamp,
-              ),
+          style: theme.textStyles.messageTimestamp,
         ),
         if (isMe) ...[
           const SizedBox(width: 4),

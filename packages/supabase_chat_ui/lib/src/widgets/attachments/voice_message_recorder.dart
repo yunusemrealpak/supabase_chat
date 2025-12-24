@@ -123,7 +123,7 @@ class _ChatVoiceMessageRecorderState extends State<ChatVoiceMessageRecorder>
                 width: 12,
                 height: 12,
                 decoration: BoxDecoration(
-                  color: theme.colors.error.withOpacity(0.5 + _pulseController.value * 0.5),
+                  color: theme.colors.error.withValues(alpha: 0.5 + _pulseController.value * 0.5),
                   shape: BoxShape.circle,
                 ),
               );
@@ -213,7 +213,7 @@ class _RecordingWaveformPainter extends CustomPainter {
     final barCount = 20;
     final barWidth = size.width / barCount;
     final paint = Paint()
-      ..color = color.withOpacity(0.6)
+      ..color = color.withValues(alpha: 0.6)
       ..strokeWidth = barWidth * 0.5
       ..strokeCap = StrokeCap.round;
 

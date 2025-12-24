@@ -60,7 +60,7 @@ class _ChatVoiceMessagePlayerState extends State<ChatVoiceMessagePlayer> {
 
     final displayDuration = widget.currentPosition ?? widget.duration;
     final waveformColor = widget.isOwnMessage
-        ? Colors.white.withOpacity(0.8)
+        ? Colors.white.withValues(alpha: 0.8)
         : theme.messageTheme.voiceWaveformColor;
 
     return Container(
@@ -79,8 +79,8 @@ class _ChatVoiceMessagePlayerState extends State<ChatVoiceMessagePlayer> {
               height: 36,
               decoration: BoxDecoration(
                 color: widget.isOwnMessage
-                    ? Colors.white.withOpacity(0.2)
-                    : theme.messageTheme.voicePlayButtonColor.withOpacity(0.1),
+                    ? Colors.white.withValues(alpha: 0.2)
+                    : theme.messageTheme.voicePlayButtonColor.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(

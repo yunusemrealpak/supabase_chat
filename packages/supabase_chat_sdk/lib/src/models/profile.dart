@@ -164,6 +164,9 @@ class Profile {
   bool get isOnline => status.isOnline;
   bool get isAvailable => status.isAvailable;
 
+  /// Display name for UI - returns username or a fallback.
+  String get displayName => username ?? 'User $id';
+
   Profile copyWith({
     String? id,
     String? username,

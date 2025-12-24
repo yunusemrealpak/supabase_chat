@@ -41,6 +41,27 @@ class ChatColors {
   /// Divider color.
   final Color divider;
 
+  /// Secondary accent color.
+  final Color secondary;
+
+  /// General background color.
+  final Color background;
+
+  /// Surface color for cards and panels.
+  final Color surface;
+
+  /// Error color for warnings and errors.
+  final Color error;
+
+  /// Border color.
+  final Color border;
+
+  /// Secondary text color.
+  final Color textSecondary;
+
+  /// Warning color.
+  final Color warning;
+
   const ChatColors({
     this.primary = const Color(0xFF6366F1),
     this.sentMessageBackground = const Color(0xFF6366F1),
@@ -55,6 +76,13 @@ class ChatColors {
     this.unreadBadge = const Color(0xFFEF4444),
     this.channelBackground = Colors.white,
     this.divider = const Color(0xFFE5E7EB),
+    this.secondary = const Color(0xFF8B5CF6),
+    this.background = const Color(0xFFFFFFFF),
+    this.surface = const Color(0xFFF9FAFB),
+    this.error = const Color(0xFFEF4444),
+    this.border = const Color(0xFFE5E7EB),
+    this.textSecondary = const Color(0xFF6B7280),
+    this.warning = const Color(0xFFF59E0B),
   });
 
   /// Light theme colors.
@@ -71,7 +99,14 @@ class ChatColors {
         offlineIndicator = const Color(0xFF9CA3AF),
         unreadBadge = const Color(0xFFEF4444),
         channelBackground = Colors.white,
-        divider = const Color(0xFFE5E7EB);
+        divider = const Color(0xFFE5E7EB),
+        secondary = const Color(0xFF8B5CF6),
+        background = const Color(0xFFFFFFFF),
+        surface = const Color(0xFFF9FAFB),
+        error = const Color(0xFFEF4444),
+        border = const Color(0xFFE5E7EB),
+        textSecondary = const Color(0xFF6B7280),
+        warning = const Color(0xFFF59E0B);
 
   /// Dark theme colors.
   const ChatColors.dark()
@@ -87,7 +122,14 @@ class ChatColors {
         offlineIndicator = const Color(0xFF6B7280),
         unreadBadge = const Color(0xFFEF4444),
         channelBackground = const Color(0xFF111827),
-        divider = const Color(0xFF374151);
+        divider = const Color(0xFF374151),
+        secondary = const Color(0xFFA78BFA),
+        background = const Color(0xFF111827),
+        surface = const Color(0xFF1F2937),
+        error = const Color(0xFFEF4444),
+        border = const Color(0xFF374151),
+        textSecondary = const Color(0xFF9CA3AF),
+        warning = const Color(0xFFFBBF24);
 
   ChatColors copyWith({
     Color? primary,
@@ -103,6 +145,13 @@ class ChatColors {
     Color? unreadBadge,
     Color? channelBackground,
     Color? divider,
+    Color? secondary,
+    Color? background,
+    Color? surface,
+    Color? error,
+    Color? border,
+    Color? textSecondary,
+    Color? warning,
   }) {
     return ChatColors(
       primary: primary ?? this.primary,
@@ -118,6 +167,13 @@ class ChatColors {
       unreadBadge: unreadBadge ?? this.unreadBadge,
       channelBackground: channelBackground ?? this.channelBackground,
       divider: divider ?? this.divider,
+      secondary: secondary ?? this.secondary,
+      background: background ?? this.background,
+      surface: surface ?? this.surface,
+      error: error ?? this.error,
+      border: border ?? this.border,
+      textSecondary: textSecondary ?? this.textSecondary,
+      warning: warning ?? this.warning,
     );
   }
 }

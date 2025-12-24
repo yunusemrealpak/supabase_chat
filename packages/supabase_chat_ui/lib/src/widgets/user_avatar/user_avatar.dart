@@ -38,7 +38,7 @@ class ChatUserAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ChatTheme.of(context);
-    final avatarSize = size ?? theme.avatarSize;
+    final avatarSize = size ?? theme.avatarTheme.sizeMedium;
     final url = imageUrl ?? profile?.avatarUrl;
     final isOnline = profile?.isOnline ?? false;
 

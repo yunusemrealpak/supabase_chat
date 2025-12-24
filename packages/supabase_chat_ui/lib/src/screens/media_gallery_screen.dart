@@ -88,7 +88,7 @@ class ChatMediaGalleryScreen extends StatelessWidget {
           children: [
             ChatImageAttachment(imageUrl: videoUrls[index]),
             Container(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               child: const Icon(Icons.play_circle_outline, size: 48, color: Colors.white),
             ),
           ],

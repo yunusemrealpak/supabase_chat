@@ -125,7 +125,7 @@ class _AnimatedDots extends StatelessWidget {
                   width: 6,
                   height: 6,
                   decoration: BoxDecoration(
-                    color: theme.colors.primary.withOpacity(0.7),
+                    color: theme.colors.primary.withValues(alpha: 0.7),
                     shape: BoxShape.circle,
                   ),
                 ),

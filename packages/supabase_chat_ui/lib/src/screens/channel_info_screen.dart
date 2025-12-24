@@ -81,7 +81,7 @@ class ChatChannelInfoScreen extends StatelessWidget {
             width: 80,
             height: 80,
             decoration: BoxDecoration(
-              color: theme.colors.primary.withOpacity(0.1),
+              color: theme.colors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -92,14 +92,14 @@ class ChatChannelInfoScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            channel.name ?? 'Unnamed Channel',
+            channel.displayName ?? 'Unnamed Channel',
             style: theme.textStyles.channelInfoTitle,
             textAlign: TextAlign.center,
           ),
-          if (channel.description != null && channel.description!.isNotEmpty) ...[
+          if (channel.metadata.description != null && channel.metadata.description!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              channel.description!,
+              channel.metadata.description!,
               style: theme.textStyles.channelInfoSubtitle,
               textAlign: TextAlign.center,
             ),

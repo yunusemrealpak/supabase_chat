@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_chat_sdk/supabase_chat_sdk.dart';
+
 import '../../theme/chat_theme.dart';
 import '../user_avatar/user_avatar.dart';
 
@@ -48,21 +49,19 @@ class ChatChannelListTile extends StatelessWidget {
       ),
       title: Text(
         _getChannelName(),
-        style: theme.channelTitleStyle ??
-            TextStyle(
-              fontWeight: unreadCount > 0 ? FontWeight.bold : FontWeight.normal,
-            ),
+        style: theme.textStyles.channelTitle.copyWith(
+          fontWeight: unreadCount > 0 ? FontWeight.bold : FontWeight.normal,
+        ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: lastMessage != null
           ? Text(
               _getLastMessagePreview(),
-              style: theme.channelSubtitleStyle ??
-                  TextStyle(
-                    color: theme.colors.timestamp,
-                    fontWeight: unreadCount > 0 ? FontWeight.w500 : FontWeight.normal,
-                  ),
+              style: theme.textStyles.channelSubtitle.copyWith(
+                fontWeight:
+                    unreadCount > 0 ? FontWeight.w500 : FontWeight.normal,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             )
@@ -74,11 +73,7 @@ class ChatChannelListTile extends StatelessWidget {
           if (lastMessage != null)
             Text(
               _formatTime(lastMessage!.createdAt),
-              style: theme.timestampStyle ??
-                  TextStyle(
-                    fontSize: 12,
-                    color: theme.colors.timestamp,
-                  ),
+              style: theme.textStyles.messageTimestamp,
             ),
           if (unreadCount > 0) ...[
             const SizedBox(height: 4),

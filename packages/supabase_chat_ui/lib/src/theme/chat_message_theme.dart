@@ -79,7 +79,7 @@ class ChatMessageTheme {
         messageBubbleColorOwn: const Color(0xFF007AFF),
         messageShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 1),
           ),
@@ -100,7 +100,7 @@ class ChatMessageTheme {
         messageBubbleColorOwn: const Color(0xFF0A84FF),
         messageShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 4,
             offset: const Offset(0, 1),
           ),
